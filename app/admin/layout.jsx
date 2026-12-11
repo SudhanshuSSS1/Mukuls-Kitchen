@@ -7,7 +7,7 @@ export default async function AdminLayout({ children }) {
   const { user, profile } = await getCurrentUserWithProfile();
 
   if (!user) {
-    redirect('/login?next=/admin/dashboard');
+    redirect('/owner/login?next=/admin/dashboard');
   }
   if (!profile || profile.role !== 'admin' || !profile.is_active) {
     redirect('/');

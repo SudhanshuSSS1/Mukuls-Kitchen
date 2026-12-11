@@ -23,6 +23,7 @@ export function StoreFooter({ settings }) {
             <li><Link href="/cart" className="hover:text-primary">Your Cart</Link></li>
             <li><Link href="/orders" className="hover:text-primary">Track Order</Link></li>
             <li><Link href="/account" className="hover:text-primary">My Account</Link></li>
+            <li><Link href="/owner/login" className="hover:text-primary">Owner Portal</Link></li>
             <li><Link href="/delivery/login" className="hover:text-primary">Delivery Partner Portal</Link></li>
           </ul>
         </div>

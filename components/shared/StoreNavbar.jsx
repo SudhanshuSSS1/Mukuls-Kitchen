@@ -39,6 +39,7 @@ export function StoreNavbar({ settings }) {
     { href: '/', label: 'Home' },
     { href: '/menu', label: 'Menu' },
     ...(user ? [{ href: '/orders', label: 'Track Orders' }] : []),
+    ...(profile?.role === 'admin' ? [{ href: '/admin/products', label: 'List Food' }] : []),
   ];
 
   return (
@@ -126,7 +127,12 @@ export function StoreNavbar({ settings }) {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
                       <Link href="/admin/dashboard" className="text-primary font-medium">
-                        <LayoutDashboard className="h-4 w-4" /> Admin Dashboard
+                        <LayoutDashboard className="h-4 w-4" /> Owner Console
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/admin/products" className="text-primary font-medium">
+                        <ClipboardList className="h-4 w-4" /> List / Manage Food
                       </Link>
                     </DropdownMenuItem>
                   </>

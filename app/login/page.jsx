@@ -114,9 +114,14 @@ function LoginForm() {
                 Create an account
               </Link>
             </p>
-            <Link href="/delivery/login" className="text-xs text-muted-foreground hover:text-primary">
-              Delivery Partner Login →
-            </Link>
+            <div className="flex w-full items-center justify-between text-xs text-muted-foreground pt-1">
+              <Link href="/owner/login" className="hover:text-primary">
+                Owner Login →
+              </Link>
+              <Link href="/delivery/login" className="hover:text-primary">
+                Delivery Partner Login →
+              </Link>
+            </div>
           </CardFooter>
         </form>
       </Card>
