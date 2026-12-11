@@ -20,6 +20,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const nextPath = searchParams.get('next');
   const [submitting, setSubmitting] = useState(false);
+  const [authError, setAuthError] = useState('');
   const supabase = createClient();
 
   const {
@@ -36,13 +37,15 @@ function LoginForm() {
       return;
     }
     setSubmitting(true);
+    setAuthError('');
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
-        email: values.email,
+        email: values.email.trim().toLowerCase(),
         password: values.password,
       });
 
       if (error) {
+        setAuthError(error.message);
         toast.error(error.message);
         return;
       }
@@ -60,15 +63,7 @@ function LoginForm() {
       }
 
       toast.success('Signed in successfully!');
-      if (nextPath) {
-        router.push(nextPath);
-      } else if (profile?.role === 'admin') {
-        router.push('/admin/dashboard');
-      } else if (profile?.role === 'delivery_partner') {
-        router.push('/delivery/dashboard');
-      } else {
-        router.push('/');
-      }
+      router.push(nextPath || '/');
       router.refresh();
     } finally {
       setSubmitting(false);
@@ -102,6 +97,11 @@ function LoginForm() {
               <Input id="password" type="password" placeholder="••••••••" {...register('password')} />
               {errors.password && <p className="text-xs text-destructive">{errors.password.message}</p>}
             </div>
+            {authError && (
+              <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                {authError}
+              </p>
+            )}
           </CardContent>
           <CardFooter className="flex flex-col gap-3">
             <Button type="submit" className="w-full" disabled={submitting}>
