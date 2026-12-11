@@ -54,8 +54,7 @@ export default function RegisterPage() {
 
       if (data.session) {
         toast.success('Account created! Welcome.');
-        router.push('/');
-        router.refresh();
+        window.location.assign('/');
       } else {
         toast.success('Registration successful! Please check your email to confirm your account.');
         router.push('/login');

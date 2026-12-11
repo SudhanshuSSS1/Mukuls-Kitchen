@@ -50,21 +50,25 @@ function LoginForm() {
         return;
       }
 
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role, is_active')
-        .eq('id', data.user.id)
-        .single();
+      try {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('role, is_active')
+          .eq('id', data.user.id)
+          .single();
 
-      if (profile && !profile.is_active) {
-        await supabase.auth.signOut();
-        toast.error('Your account has been deactivated. Contact support.');
-        return;
+        if (profile && !profile.is_active) {
+          await supabase.auth.signOut();
+          toast.error('Your account has been deactivated. Contact support.');
+          return;
+        }
+      } catch {
+        // Proceed with redirect even if profile row is missing or being initialized
       }
 
       toast.success('Signed in successfully!');
-      router.push(nextPath || '/');
-      router.refresh();
+      const target = nextPath && nextPath.startsWith('/') ? nextPath : '/';
+      window.location.assign(target);
     } finally {
       setSubmitting(false);
     }

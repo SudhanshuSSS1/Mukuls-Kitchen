@@ -57,7 +57,7 @@ export function AuthProvider({ children, initialUser = null, initialProfile = nu
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
       const nextUser = session?.user || null;
       setUser(nextUser);
       if (nextUser) {
@@ -66,7 +66,9 @@ export function AuthProvider({ children, initialUser = null, initialProfile = nu
         setProfile(null);
       }
       setLoading(false);
-      router.refresh();
+      if (event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+        router.refresh();
+      }
     });
 
     return () => {

@@ -61,8 +61,7 @@ export default function DeliveryLoginPage() {
       }
 
       toast.success('Welcome back, Rider!');
-      router.push('/delivery/dashboard');
-      router.refresh();
+      window.location.assign('/delivery/dashboard');
     } finally {
       setSubmitting(false);
     }
